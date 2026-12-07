@@ -92,12 +92,12 @@ Orin'in IP adresi statiktir, normal açılışlarda değişmez. Orin'in statik I
 Aracın önündeki kontrol panelinde:
 
 1. **Orin:** `OFF` konumundaki anahtarı **`ON`**'a çevirin. Orin'in açılıp hotspot'a bağlanması 1–2 dakika sürer.
-2. **Motor gücü:** Motor güç düğmesine basın; düğme **basılı (içeride) kalmalıdır**. Basılı değilse
-   motor sürücüye güç gitmez ve sürücü Orin'de USB olarak **hiç görünmez** (`/dev/ttyACM0` yok).
+2. **Motor gücü:** Motor güç düğmesinin **basılı (içeride)** olduğunu kontrol edin. Genelde basılı
+   durur; dışarıdaysa bir kez basın, içeride kalır. Basılı değilse motor sürücüye güç gitmez ve sürücü Orin'de USB olarak **hiç görünmez** (`/dev/ttyACM0` yok).
 3. **Acil stop:** Acil stop butonu **basılı olmamalıdır**. Basılıysa motorlar komut almaz; serbest bırakın.
 
-Kapatırken: önce yazılımı durdurun ([Güvenli kapatma](#güvenli-kapatma)), sonra motor güç düğmesini
-tekrar basıp serbest bırakarak motor gücünü kesin, en son Orin'i kapatıp anahtarı `OFF`'a çevirin.
+Kapatırken: önce yazılımı durdurun ([Güvenli kapatma](#güvenli-kapatma)), sonra motor güç düğmesine
+bir kez basın (düğme dışarı çıkar, motor gücü kesilir), en son Orin'i kapatıp anahtarı `OFF`'a çevirin.
 
 ---
 
