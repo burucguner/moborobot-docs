@@ -22,7 +22,8 @@ ssh moborobot@192.168.137.251 "chmod +x ~/mrun.sh ~/roboteq_read.sh"
 ```
 
 ## Hızlı başlangıç
-1. Laptopta Mobil Erişim Noktası'nı aç (SSID `moborobot`). Paneldeki **MOTOR** ve **ORIN** düğmelerini aç.
+1. Laptopta Mobil Erişim Noktası'nı aç (SSID `moborobot`). Panelde: Orin anahtarını `OFF`'tan **`ON`**'a çevir,
+   motor güç düğmesine bas (**basılı kalmalı**), acil stop'un **basılı olmadığını** kontrol et.
    F710 alıcısı takılı, gamepad'in arkasındaki anahtar **X**'te olsun.
 2. PowerShell'de `.\moborobo.ps1` çalıştır (dosyanın bulunduğu klasörde). Menünün başındaki
    durum tablosunda Roboteq ve Joystick **OK** olmalı.
@@ -69,7 +70,8 @@ Orin'den gelen Türkçe harfleri bozuyordu.
 ## Sık hatalar ve çözümleri
 | Belirti (tabloda) | Neden | Çözüm |
 |---|---|---|
-| `Roboteq ... YOK`, `/dev/ttyACM0 YOK` | **motor gücü kapalı** ya da Roboteq USB kablosu çıkmış | paneldeki MOTOR düğmesini aç; `[3]` ile tekrar bak |
+| `Roboteq ... YOK`, `/dev/ttyACM0 YOK` | **motor güç düğmesi basılı değil** ya da Roboteq USB kablosu çıkmış | motor güç düğmesine bas (basılı kalmalı); `[3]` ile tekrar bak |
+| Roboteq OK ama L1 basılıyken teker dönmüyor | **acil stop basılı** | acil stop'u serbest bırak |
 | `Joystick js0 YOK`, "dongle takili mi?" | **F710 alıcısı (dongle) takılı değil** ya da gamepad uykuda | alıcıyı Orin'e tak, gamepad'de bir tuşa bas |
 | `Joystick js0 YOK`, "D kipinde" | gamepad DirectInput kipinde | arkadaki anahtarı **X**'e al, alıcıyı çıkar ve tak |
 | `LiDAR eth0 link YOK` | **LiDAR ethernet kablosu yok** ya da LiDAR beslemesi kapalı | kabloyu ve LiDAR kutusunun gücünü kontrol et; ping ve UDP ancak link gelince denenir |

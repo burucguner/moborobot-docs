@@ -7,6 +7,7 @@ Moborobot aracına bağlanmak, sistemi başlatmak, joystick ve Foxglove ile uzak
 - [Donanım](#donanım)
 - [Kablo bağlantıları](#kablo-bağlantıları)
 - [Ağ ve IP adresleri](#ağ-ve-ip-adresleri)
+- [Robotu açma (güç sırası)](#robotu-açma-güç-sırası)
 - [Tek komutla başlatma (önerilen)](#tek-komutla-başlatma-önerilen)
 - [Sistemi başlatma](#sistemi-başlatma)
   - [Terminal 1 — ROS Master (Orin)](#terminal-1--ros-master-orin)
@@ -45,7 +46,7 @@ Orin'de 2026-11-26'da her şey takılıyken alınan `lsusb` ve ağ çıktısınd
 
 | Cihaz | Nereye bağlanır | Takılı mı? (Orin'de) | Görünmüyorsa |
 |---|---|---|---|
-| Roboteq motor sürücü | USB → Orin | `lsusb` içinde `20d2:5740`, `/dev/ttyACM0` var | Paneldeki **MOTOR** anahtarı açık mı? Motor gücü kapalıyken sürücü USB'de **hiç görünmez**. Sonra USB kablosuna bakın |
+| Roboteq motor sürücü | USB → Orin | `lsusb` içinde `20d2:5740`, `/dev/ttyACM0` var Motor güç düğmesi **basılı** mı? Motor gücü yokken sürücü USB'de **hiç görünmez**. Sonra USB kablosuna bakın |
 | Logitech F710 alıcısı (dongle) | USB → Orin | `046d:c21f`, `/dev/input/js0` var | Alıcıyı takın, gamepad'de bir tuşa basın; arkadaki anahtar **X** konumunda olmalı (D'de görünmez) |
 | ZED 2 kamera | USB 3 → Orin | `2b03:f780` ve `2b03:f781` | Kabloyu USB 3 (mavi) porta takın; hub kullanılıyorsa hub'ın beslemesine bakın |
 | RoboSense RS-LiDAR-16 | Ethernet: LiDAR'ın arayüz kutusu → Orin Ethernet portu. Arayüz kutusunun ayrıca güç beslemesi olmalı | `ip -br addr show eth0` çıktısında `UP` ve `192.168.1.102/24`; `ping 192.168.1.200` cevap veriyor | Ethernet kablosu ve LiDAR kutusunun gücü. Orin'in eth0 adresi statiktir (`static-eth` profili) |
@@ -83,6 +84,20 @@ Orin'in IP adresi statiktir, normal açılışlarda değişmez. Orin'in statik I
 | Cihaz | Komut | Şifre |
 |---|---|---|
 | Orin | `ssh moborobot@192.168.137.251` | `root` |
+
+---
+
+## Robotu açma (güç sırası)
+
+Aracın önündeki kontrol panelinde:
+
+1. **Orin:** `OFF` konumundaki anahtarı **`ON`**'a çevirin. Orin'in açılıp hotspot'a bağlanması 1–2 dakika sürer.
+2. **Motor gücü:** Motor güç düğmesine basın; düğme **basılı (içeride) kalmalıdır**. Basılı değilse
+   motor sürücüye güç gitmez ve sürücü Orin'de USB olarak **hiç görünmez** (`/dev/ttyACM0` yok).
+3. **Acil stop:** Acil stop butonu **basılı olmamalıdır**. Basılıysa motorlar komut almaz; serbest bırakın.
+
+Kapatırken: önce yazılımı durdurun ([Güvenli kapatma](#güvenli-kapatma)), sonra motor güç düğmesini
+tekrar basıp serbest bırakarak motor gücünü kesin, en son Orin'i kapatıp anahtarı `OFF`'a çevirin.
 
 ---
 
