@@ -5,6 +5,7 @@ Moborobot aracına bağlanmak, sistemi başlatmak, joystick ve Foxglove ile uzak
 ## İçindekiler
 
 - [Donanım](#donanım)
+- [Kablo bağlantıları](#kablo-bağlantıları)
 - [Ağ ve IP adresleri](#ağ-ve-ip-adresleri)
 - [Tek komutla başlatma (önerilen)](#tek-komutla-başlatma-önerilen)
 - [Sistemi başlatma](#sistemi-başlatma)
@@ -35,6 +36,27 @@ Moborobot aracına bağlanmak, sistemi başlatmak, joystick ve Foxglove ile uzak
 | Joystick | Logitech F710 (kablosuz alıcı Orin'e veya Nano'ya takılır) |
 
 Orin üzerindeki kaynak kod: `/home/moborobot/moborobo_orin_nav/src` (konteyner içinde `/root/catkin_ws/src` olarak görünür).
+
+---
+
+## Kablo bağlantıları
+
+Başlatmadan önce her cihazın Orin'e takılı ve açık olduğunu kontrol edin. Aşağıdaki kimlikler
+Orin'de 2026-11-26'da her şey takılıyken alınan `lsusb` ve ağ çıktısından alınmıştır.
+
+| Cihaz | Nereye bağlanır | Takılı mı? (Orin'de) | Görünmüyorsa |
+|---|---|---|---|
+| Roboteq motor sürücü | USB → Orin | `lsusb` içinde `20d2:5740`, `/dev/ttyACM0` var | Paneldeki **MOTOR** anahtarı açık mı? Motor gücü kapalıyken sürücü USB'de **hiç görünmez**. Sonra USB kablosuna bakın |
+| Logitech F710 alıcısı (dongle) | USB → Orin | `046d:c21f`, `/dev/input/js0` var | Alıcıyı takın, gamepad'de bir tuşa basın; arkadaki anahtar **X** konumunda olmalı (D'de görünmez) |
+| ZED 2 kamera | USB 3 → Orin | `2b03:f780` ve `2b03:f781` | Kabloyu USB 3 (mavi) porta takın; hub kullanılıyorsa hub'ın beslemesine bakın |
+| RoboSense RS-LiDAR-16 | Ethernet: LiDAR'ın arayüz kutusu → Orin Ethernet portu. Arayüz kutusunun ayrıca güç beslemesi olmalı | `ip -br addr show eth0` çıktısında `UP` ve `192.168.1.102/24`; `ping 192.168.1.200` cevap veriyor | Ethernet kablosu ve LiDAR kutusunun gücü. Orin'in eth0 adresi statiktir (`static-eth` profili) |
+
+Kısa yol: laptopta `.\moborobo.ps1` menüsünün başındaki durum tablosu ya da `[7] Ayrıntılı preflight`
+bunların hepsini tek seferde kontrol eder (bkz. [BASLATMA.md](BASLATMA.md) → "Sık hatalar").
+
+> Kabloların robotun üzerinde hangi porttan, hangi yoldan geçtiği burada henüz belgelenmedi.
+> Her şey doğru takılıyken Orin'in portlarının ve LiDAR kutusunun fotoğrafını çekip `docs/` altına
+> eklemek bir sonraki kurulumda çok işe yarar.
 
 ---
 
