@@ -29,11 +29,10 @@ Moborobot aracına bağlanmak, sistemi başlatmak, joystick ve Foxglove ile uzak
 | Bileşen | Detay |
 |---|---|
 | Ana bilgisayar | NVIDIA Jetson **Orin** — Ubuntu 22.04, JetPack 6. ROS Noetic, `moborobo_nav` Docker konteyneri içinde çalışır |
-| Yardımcı bilgisayar | NVIDIA Jetson **Nano** (`atakan`) — ROS Melodic |
 | Motor sürücü | Roboteq **SBL2360T** (çift kanallı, fırçasız), USB üzerinden `/dev/ttyACM0` |
 | Motorlar | FEMSAN fırçasız servo motor ×2 (kanal 1 = sağ, kanal 2 = sol) |
 | LiDAR | RoboSense RS16 (Ethernet) |
-| Joystick | Logitech F710 (kablosuz alıcı Orin'e veya Nano'ya takılır) |
+| Joystick | Logitech F710 (kablosuz alıcı Orin'e takılır) |
 
 Orin üzerindeki kaynak kod: `/home/moborobot/moborobo_orin_nav/src` (konteyner içinde `/root/catkin_ws/src` olarak görünür).
 
@@ -74,18 +73,16 @@ Araç, laptopun açtığı Windows **Mobil Etkin Nokta** (hotspot) üzerinden ba
 |---|---|---|
 | Windows hotspot | `192.168.137.1` | — |
 | Orin (Wi-Fi) | `192.168.137.251/24` | `90-e8-68-84-20-b1` |
-| Atakan / Nano (Wi-Fi) | `192.168.137.252/24` | `e8-84-a5-f6-36-af` |
 | Orin (Ethernet) | `192.168.1.102/24` | — |
 | LiDAR | `192.168.1.200` | — |
 
-Orin ve Atakan IP adresleri statiktir, normal açılışlarda değişmez. Orin'in statik IP'si yalnızca hotspot adı **tam olarak küçük harfle `moborobot`** olduğunda geçerlidir; `Moborobot` gibi farklı yazılırsa Orin DHCP'li eski bir profille bağlanır ve farklı IP alır. Bağlantı sorunu olursa Windows PowerShell'de `ping` ve `arp -a` ile kontrol edin. Ayrıca [Ağ sorunları](#ağ-sorunları) bölümüne bakın.
+Orin'in IP adresi statiktir, normal açılışlarda değişmez. Orin'in statik IP'si yalnızca hotspot adı **tam olarak küçük harfle `moborobot`** olduğunda geçerlidir; `Moborobot` gibi farklı yazılırsa Orin DHCP'li eski bir profille bağlanır ve farklı IP alır. Bağlantı sorunu olursa Windows PowerShell'de `ping` ve `arp -a` ile kontrol edin. Ayrıca [Ağ sorunları](#ağ-sorunları) bölümüne bakın.
 
 ### SSH bilgileri
 
 | Cihaz | Komut | Şifre |
 |---|---|---|
 | Orin | `ssh moborobot@192.168.137.251` | `root` |
-| Atakan (Nano) | `ssh atakan@192.168.137.252` | `cR4osiud` |
 
 ---
 
@@ -133,10 +130,6 @@ Beklenen çıktı: `started core service [/rosout]`
 
 ### Terminal 2 — Motor ve joystick
 
-Motor sürücünün USB kablosu ve joystick alıcısı **hangi bilgisayara takılıysa** o seçeneği kullanın.
-
-#### Seçenek A — Orin
-
 ```bash
 ssh moborobot@192.168.137.251
 docker exec -it moborobo_nav bash
@@ -152,22 +145,7 @@ sudo chmod 666 /dev/ttyACM0
 roslaunch robot_launch start.launch
 ```
 
-#### Seçenek B — Atakan (Jetson Nano)
-
-```bash
-ssh atakan@192.168.137.252
-
-export ROS_MASTER_URI=http://192.168.137.251:11311   # Master Orin'de
-export ROS_IP=192.168.137.252
-unset ROS_HOSTNAME
-source /opt/ros/melodic/setup.bash
-source ~/catkin_ws/devel/setup.bash
-sudo chmod 666 /dev/ttyACM0
-
-roslaunch robot_launch start.launch
-```
-
-Beklenen çıktılar (her iki seçenek için):
+Beklenen çıktılar:
 
 ```
 Opening port: '/dev/ttyACM0'...succeeded.
@@ -352,8 +330,10 @@ The goal pose passed to this planner must be in the map frame. It is instead in 
 
 ### Bir teker durursa
 
+`moborobo.ps1` ile başlattıysanız [BASLATMA.md](BASLATMA.md)'deki kurtarma akışını izleyin: motor gücünü kapatmadan önce sürücünün hata bayrakları okunup kaydedilir. Elle başlattıysanız:
+
 1. L1'i bırakın.
-2. Motor terminalinde (Terminal 2 — Orin veya Atakan, hangisini kullanıyorsanız) `Ctrl+C`.
+2. Motor terminalinde (Terminal 2) `Ctrl+C`.
 3. Motor sürücünün gücünü kapatın, birkaç saniye bekleyin, tekrar açın.
 4. Motor sürücünün USB'si yeniden görünene kadar bekleyin: `ls -l /dev/ttyACM*`
 5. Aynı terminalde:
@@ -422,12 +402,6 @@ WSL'den `ssh` sorunsuz çalışır, ancak WSL NAT arkasında olduğu için WSL'd
 3. Motor terminalinde `Ctrl+C`.
 4. Motor gücünü kapatın.
 5. LiDAR, GMapping, RobotModel, RViz ve Foxglove terminallerinde `Ctrl+C`.
-
-Atakan (Nano) kullanıldıysa:
-
-```bash
-sudo shutdown now
-```
 
 Orin host terminalinde (konteyner dışında):
 
