@@ -6,6 +6,7 @@ Moborobot aracına bağlanmak, sistemi başlatmak, joystick ve Foxglove ile uzak
 
 - [Donanım](#donanım)
 - [Ağ ve IP adresleri](#ağ-ve-ip-adresleri)
+- [Tek komutla başlatma (önerilen)](#tek-komutla-başlatma-önerilen)
 - [Sistemi başlatma](#sistemi-başlatma)
   - [Terminal 1 — ROS Master (Orin)](#terminal-1--ros-master-orin)
   - [Terminal 2 — Motor ve joystick](#terminal-2--motor-ve-joystick)
@@ -63,6 +64,26 @@ Orin ve Atakan IP adresleri statiktir, normal açılışlarda değişmez. Orin'i
 |---|---|---|
 | Orin | `ssh moborobot@192.168.137.251` | `root` |
 | Atakan (Nano) | `ssh atakan@192.168.137.252` | `cR4osiud` |
+
+---
+
+## Tek komutla başlatma (önerilen)
+
+Aşağıdaki terminalleri tek tek açmak yerine laptopta tek komut yeterli:
+
+```powershell
+.\moborobo.ps1            # menü: [1] joystick, [2] otonom, [3] durum, [4] güvenli durdurma ...
+.\moborobo.ps1 joystick   # doğrudan joystick modu
+```
+
+Script, her parçayı Windows Terminal'de ayrı bir sekmede açar (sekme Orin'e SSH ile bağlanıp
+`~/mrun.sh <parça>` çalıştırır). Başlamadan önce Roboteq, joystick, LiDAR ve ZED'i kontrol eder,
+otonom mod için `OTONOM` onayı ister ve güvenli durdurma sırasını kendisi uygular.
+
+Kurulum, menü, sık hatalar ve teker durursa ne yapılacağı: **[BASLATMA.md](BASLATMA.md)**.
+Script'ler: [`scripts/`](scripts/).
+
+Aşağıdaki elle başlatma adımları, script'in ne yaptığını görmek ve script çalışmazsa yedek yol içindir.
 
 ---
 
